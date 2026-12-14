@@ -237,7 +237,7 @@
       <div class="flex items-start justify-between gap-4 text-[10px] sm:text-xs tracking-[0.24em] uppercase text-silver-muted font-medium">
         <div class="space-y-1">
           <span class="block text-champagne-400 font-semibold">CATÁLOGO OFICIAL · EDICIÓN 2026</span>
-          <span class="block text-neutral-500 text-[9px] sm:text-[10px]">INGENIERÍA AUDIOVISUAL · SONORA, MÉXICO</span>
+          <span class="block text-neutral-500 text-[9px] sm:text-[10px]">DJ · SONORA / MÉXICO</span>
         </div>
 
         <div class="flex items-center gap-3 sm:gap-5">
@@ -420,14 +420,32 @@
 
   <main>
     <!-- =================================================================== -->
-    <!-- SECCIÓN 1: PORTADA OFICIAL (DIAPOSITIVA 1)                          -->
+    <!-- SECCIÓN 1: PORTADA OFICIAL (DIAPOSITIVA 1 + FOTOGRAFÍA 3.JPEG)      -->
     <!-- =================================================================== -->
     <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-obsidian-950 pt-12 pb-20">
+      <!-- Fondo Editorial Cinematográfico: 3.jpeg (Retrato dramático en traje negro) -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div class="absolute inset-y-0 right-0 w-full lg:w-[62%] h-full">
+          <img src="C:\Users\User'\Desktop\dj_wazzon\imagenes_wazzon\3.jpeg"
+               alt="DJ Wazzon - Retrato Editorial"
+               onerror="this.style.display='none'"
+               class="w-full h-full object-cover opacity-55 sm:opacity-65 lg:opacity-75 transition-transform duration-1000"
+               style="object-position: center 18%;" />
+          <!-- Máscara degradada oscura para fundir la fotografía con #040404 sin perder legibilidad -->
+          <div class="absolute inset-0"
+               style="background: linear-gradient(90deg, #040404 0%, rgba(4,4,4,0.88) 26%, rgba(4,4,4,0.38) 65%, rgba(4,4,4,0.68) 100%);">
+          </div>
+          <div class="absolute inset-0"
+               style="background: radial-gradient(circle at 68% 35%, transparent 18%, rgba(4,4,4,0.85) 82%), linear-gradient(180deg, rgba(4,4,4,0.75) 0%, transparent 25%, transparent 72%, #040404 100%);">
+          </div>
+        </div>
+      </div>
+
       <!-- Canvas Interactivo de Ondas de Ambiente -->
-      <canvas id="ambientWaveCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-90"></canvas>
+      <canvas id="ambientWaveCanvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-80 z-[1]"></canvas>
 
       <!-- Onda Dorada Metálica Superior Derecha (Estilo Portada Original) -->
-      <svg class="pointer-events-none absolute top-0 right-0 w-[68vw] max-w-[680px] h-auto opacity-85" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="pointer-events-none absolute top-0 right-0 w-[68vw] max-w-[680px] h-auto opacity-85 z-[2]" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="goldWaveTop" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stop-color="#DFC389"/>
@@ -441,7 +459,7 @@
       </svg>
 
       <!-- Onda Dorada Metálica Inferior Izquierda (Estilo Portada Original) -->
-      <svg class="pointer-events-none absolute bottom-0 left-0 w-[68vw] max-w-[680px] h-auto opacity-85" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="pointer-events-none absolute bottom-0 left-0 w-[68vw] max-w-[680px] h-auto opacity-85 z-[2]" viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="goldWaveBottom" x1="100%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stop-color="#DFC389"/>
@@ -453,88 +471,127 @@
         <path d="M0 45 C155 155, 335 115, 435 220" stroke="url(#goldWaveBottom)" stroke-width="5" stroke-linecap="round"/>
       </svg>
 
-      <!-- Contenido Central de Portada -->
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <!-- Badge Edición 2026 -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-900/90 border border-champagne-400/35 mb-8">
-          <span class="w-2 h-2 rounded-full bg-champagne-400 animate-pulse"></span>
-          <span class="text-[11px] font-semibold tracking-[0.28em] uppercase text-champagne-200">
-            CATÁLOGO OFICIAL · EDICIÓN 2026
-          </span>
-        </div>
+      <!-- Contenido Central / Editorial de Portada -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
+          <!-- Badge Edición 2026 -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-900/90 border border-champagne-400/35 mb-8">
+            <span class="w-2 h-2 rounded-full bg-champagne-400 animate-pulse"></span>
+            <span class="text-[11px] font-semibold tracking-[0.28em] uppercase text-champagne-200">
+              CATÁLOGO OFICIAL · EDICIÓN 2026
+            </span>
+          </div>
 
-        <!-- Logotipo Vectorizado Completo Oficial DJ Wazzon -->
-        <div class="max-w-2xl mx-auto mb-8">
-          <svg class="w-full max-w-[540px] mx-auto h-auto drop-shadow-[0_14px_38px_rgba(181,148,87,0.18)]" viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="320" y="152" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="700" font-size="168" fill="#B59457" letter-spacing="-4">W</text>
-            <circle cx="52" cy="108" r="10" fill="#B59457"/>
-            <path d="M52 108 H192 L206 72 L222 128 L236 92 L248 114 L256 108 H384 L396 86 L410 132 L428 60 L446 146 L464 82 L478 116 L490 108 H588"
-                  stroke="#B59457" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <!-- Logotipo Vectorizado Completo Oficial DJ Wazzon -->
+          <div class="mb-8">
+            <svg class="w-full max-w-[460px] mx-auto lg:mx-0 h-auto drop-shadow-[0_14px_38px_rgba(0,0,0,0.9)]" viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="320" y="152" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="700" font-size="168" fill="#B59457" letter-spacing="-4">W</text>
+              <circle cx="52" cy="108" r="10" fill="#B59457"/>
+              <path d="M52 108 H192 L206 72 L222 128 L236 92 L248 114 L256 108 H384 L396 86 L410 132 L428 60 L446 146 L464 82 L478 116 L490 108 H588"
+                    stroke="#B59457" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
 
-          <h1 class="font-serifLogo text-white font-semibold tracking-[0.28em] uppercase mt-1"
-              style="font-size: clamp(2rem, 5.5vw, 3.8rem);">
-            DJ WAZZON
-          </h1>
+            <h1 class="font-serifLogo text-white font-semibold tracking-[0.28em] uppercase mt-1 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]"
+                style="font-size: clamp(2rem, 5.2vw, 3.6rem);">
+              DJ WAZZON
+            </h1>
 
-          <p class="mt-3 text-xs sm:text-sm md:text-base font-medium tracking-[0.34em] uppercase text-champagne-400">
-            MÚSICA · AMBIENTE · EXPERIENCIAS
-          </p>
+            <p class="mt-3 text-xs sm:text-sm md:text-base font-medium tracking-[0.34em] uppercase text-champagne-400 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              MÚSICA · AMBIENTE · EXPERIENCIAS
+            </p>
 
-          <p class="mt-4 font-scriptLogo text-champagne-200 text-3xl sm:text-4xl md:text-5xl">
-            Hacemos de tu evento algo inolvidable
-          </p>
-        </div>
+            <p class="mt-4 font-scriptLogo text-champagne-200 text-3xl sm:text-4xl md:text-5xl drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              Hacemos de tu evento algo inolvidable
+            </p>
+          </div>
 
-        <!-- Botones de Acción (CTAs) -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-          <a href="#paquetes" class="btn-champagne w-full sm:w-auto px-8 py-4 rounded-full text-xs sm:text-sm uppercase tracking-[0.2em]">
-            Explorar Paquetes
-          </a>
-          <a href="#cotizador" class="w-full sm:w-auto px-8 py-4 rounded-full bg-obsidian-900/90 hover:bg-obsidian-800 border border-champagne-400/45 hover:border-champagne-400 text-champagne-200 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] transition-all">
-            Cotizar Evento
-          </a>
+          <!-- Botones de Acción (CTAs) -->
+          <div class="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4 mt-10">
+            <a href="#paquetes" class="btn-champagne w-full sm:w-auto px-8 py-4 rounded-full text-xs sm:text-sm uppercase tracking-[0.2em] text-center">
+              Explorar Paquetes
+            </a>
+            <a href="#cotizador" class="w-full sm:w-auto px-8 py-4 rounded-full bg-obsidian-900/90 hover:bg-obsidian-800 border border-champagne-400/45 hover:border-champagne-400 text-champagne-200 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] transition-all text-center">
+              Cotizar Evento
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- SECCIÓN 2: TRAYECTORIA & RESPALDO (DIAPOSITIVA 2)                   -->
+    <!-- SECCIÓN 2: TRAYECTORIA & RESPALDO (DIAPOSITIVA 2 + FOTOGRAFÍA 2.JPEG) -->
     <!-- =================================================================== -->
     <section id="trayectoria" class="relative py-20 sm:py-28 bg-obsidian-900 border-y border-champagne-400/20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
-        <div class="card-luxury rounded-3xl p-8 sm:p-12 md:p-16 text-center relative overflow-hidden">
-          <!-- Detalle decorativo sutil -->
-          <div class="w-16 h-[2px] bg-champagne-400 mx-auto mb-6"></div>
-          <span class="text-[11px] font-semibold tracking-[0.32em] uppercase text-champagne-400 block mb-5">
-            EXPERIENCIA · INGENIERÍA · LOGÍSTICA
-          </span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="card-luxury rounded-3xl p-6 sm:p-10 md:p-14 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Copia exacta de la Diapositiva 2 -->
-          <p class="font-serifLogo text-white text-lg sm:text-2xl md:text-3xl leading-relaxed tracking-wide max-w-4xl mx-auto uppercase">
-            CONTAMOS CON UN EQUIPO DE TRABAJO SÓLIDO PARA DESARROLLAR Y MATERIALIZAR TU EVENTO O PROYECTO E IMPLEMENTAR LA INGENIERÍA Y LOGÍSTICA ADECUADA.
-          </p>
+            <!-- Columna Fotografía Editorial: 2.jpeg (Marco de lujo 3/4 con esquinas doradas) -->
+            <div class="lg:col-span-5">
+              <div class="relative group mx-auto max-w-sm lg:max-w-none">
+                <!-- Esquinas Doradas Finas -->
+                <span class="pointer-events-none absolute -top-2 -left-2 w-7 h-7 border-t-2 border-l-2 border-champagne-400 z-20 rounded-tl-md"></span>
+                <span class="pointer-events-none absolute -top-2 -right-2 w-7 h-7 border-t-2 border-r-2 border-champagne-400 z-20 rounded-tr-md"></span>
+                <span class="pointer-events-none absolute -bottom-2 -left-2 w-7 h-7 border-b-2 border-l-2 border-champagne-400 z-20 rounded-bl-md"></span>
+                <span class="pointer-events-none absolute -bottom-2 -right-2 w-7 h-7 border-b-2 border-r-2 border-champagne-400 z-20 rounded-br-md"></span>
 
-          <div class="mt-8 inline-block px-6 py-3 rounded-2xl bg-champagne-400/10 border border-champagne-400/35">
-            <p class="text-xs sm:text-sm md:text-base font-bold tracking-[0.22em] uppercase text-champagne-200">
-              CLIENTES NOS RESPALDAN A LO LARGO DE 20 AÑOS.
-            </p>
-          </div>
+                <!-- Contenedor Fotográfico 3/4 -->
+                <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-obsidian-950 border border-champagne-400/30 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+                  <img src="2.jpeg"
+                       alt="DJ Wazzon con consola Pioneer DJ XDJ-RX3"
+                       onerror="this.src='https://placehold.co/600x800/0A0A0A/B59457?text=DJ+WAZZON'"
+                       class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                       style="object-position: center 12%;" />
 
-          <!-- Tira de Estadísticas Formales -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 pt-10 border-t border-champagne-400/20">
-            <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15">
-              <span class="font-serifLogo text-3xl sm:text-4xl font-bold text-champagne-metallic block">20+</span>
-              <span class="text-xs uppercase tracking-[0.2em] text-silver-muted mt-2 block">Años de Trayectoria</span>
+                  <!-- Viñeta inferior oscura -->
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian-950/90 via-obsidian-950/15 to-transparent"></div>
+
+                  <!-- Etiqueta Flotante -->
+                  <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-obsidian-950/85 backdrop-blur-md border border-champagne-400/40">
+                    <span class="text-[10px] sm:text-xs font-bold tracking-[0.22em] uppercase text-champagne-200">
+                      20 AÑOS DE TRAYECTORIA
+                    </span>
+                    <span class="w-2 h-2 rounded-full bg-champagne-400"></span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15">
-              <span class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic block">100%</span>
-              <span class="text-xs uppercase tracking-[0.2em] text-silver-muted mt-2 block">Ingeniería &amp; Logística Propia</span>
+
+            <!-- Columna Texto Institucional & Estadísticas -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <div class="w-16 h-[2px] bg-champagne-400 mx-auto lg:mx-0 mb-6"></div>
+              <span class="text-[11px] font-semibold tracking-[0.32em] uppercase text-champagne-400 block mb-5">
+                EXPERIENCIA · INGENIERÍA · LOGÍSTICA
+              </span>
+
+              <!-- Copia exacta de la Diapositiva 2 -->
+              <p class="font-serifLogo text-white text-lg sm:text-2xl md:text-[1.7rem] leading-relaxed tracking-wide uppercase">
+                CONTAMOS CON UN EQUIPO DE TRABAJO SÓLIDO PARA DESARROLLAR Y MATERIALIZAR TU EVENTO O PROYECTO E IMPLEMENTAR LA INGENIERÍA Y LOGÍSTICA ADECUADA.
+              </p>
+
+              <div class="mt-7 inline-block px-6 py-3 rounded-2xl bg-champagne-400/10 border border-champagne-400/35">
+                <p class="text-xs sm:text-sm md:text-base font-bold tracking-[0.2em] uppercase text-champagne-200">
+                  CLIENTES NOS RESPALDAN A LO LARGO DE 20 AÑOS.
+                </p>
+              </div>
+
+              <!-- Tira de Estadísticas Formales -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-champagne-400/20">
+                <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15 text-center">
+                  <span class="font-serifLogo text-3xl font-bold text-champagne-metallic block">20+</span>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-silver-muted mt-1.5 block">Años de Trayectoria</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15 text-center">
+                  <span class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic block">100%</span>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-silver-muted mt-1.5 block">Ingeniería &amp; Logística</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15 text-center">
+                  <span class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic block">VIP</span>
+                  <span class="text-[11px] uppercase tracking-[0.18em] text-silver-muted mt-1.5 block">Social &amp; Corporativo</span>
+                </div>
+              </div>
             </div>
-            <div class="p-4 rounded-2xl bg-obsidian-950/70 border border-champagne-400/15">
-              <span class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic block">VIP</span>
-              <span class="text-xs uppercase tracking-[0.2em] text-silver-muted mt-2 block">Eventos Sociales &amp; Corporativos</span>
-            </div>
+
           </div>
         </div>
       </div>
@@ -608,7 +665,7 @@
                   <rect x="70" y="338" width="660" height="26" fill="#181818" stroke="#B59457" stroke-width="1"/>
                 </svg>
                 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/85 border border-champagne-400/35 text-[10px] tracking-widest uppercase text-champagne-200">
-                  Pantalla Central 3x2m + 4 Tótems
+                  Pantalla Central 3x2m + 2 Tótems
                 </div>
               </div>
 
@@ -623,8 +680,8 @@
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>5 Horas de Programación</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>Equipo de Audio Profesional</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>Pantalla LED Central 3x2m</span></li>
-                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>4 Tótems Laterales de 0.5x2m</span></li>
-                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>8 Luces Robóticas</span></li>
+                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>2 Tótems Laterales de 0.5x2m</span></li>
+                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>6 Luces Robóticas</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>Máquina de Humo</span></li>
                 </ul>
               </div>
@@ -683,7 +740,7 @@
                   <rect x="673" y="275" width="52" height="72" rx="3" fill="#121212" stroke="#523F1E" stroke-width="2"/>
                 </svg>
                 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/85 border border-champagne-400/35 text-[10px] tracking-widest uppercase text-champagne-200">
-                  Booth Madera + 3 Tótems LED + 2 Barras
+                  Booth Madera + 2 Tótems LED + 2 Barras
                 </div>
               </div>
 
@@ -697,8 +754,8 @@
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>Booth DJ de Madera</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>5 Horas de Programación</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>Equipo de Audio Profesional</span></li>
-                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>3 Tótems de Madera con Pantalla LED 2m</span></li>
-                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>8 Luces Robóticas</span></li>
+                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>2 Tótems de Madera con Pantalla LED 2m</span></li>
+                  <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>6 Luces Robóticas</span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>2 Barras de Servicio</span></li>
                 </ul>
               </div>
@@ -778,6 +835,63 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- SECCIÓN 4.5: BANNER EDITORIAL CINEMATOGRÁFICO (FOTOGRAFÍA 1.JPEG)   -->
+    <!-- =================================================================== -->
+    <section id="presencia" class="py-16 sm:py-24 bg-obsidian-950 border-t border-champagne-400/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        <div class="card-luxury rounded-3xl overflow-hidden">
+          <!-- Cinta Cinematográfica Superior -->
+          <div class="filmstrip-bar w-full"></div>
+
+          <!-- Contenedor Panorámico Adaptable (16:9 en móvil/tablet, max-height 520px en escritorio) -->
+          <div class="relative aspect-[16/9] lg:aspect-auto lg:h-[500px] max-h-[520px] w-full bg-obsidian-950 overflow-hidden group">
+            <img src="1.jpeg"
+                 alt="DJ Wazzon mezclando en consola Pioneer DJ"
+                 onerror="this.src='https://placehold.co/1280x720/0A0A0A/B59457?text=DJ+WAZZON+EN+VIVO'"
+                 class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                 style="object-position: center 22%;" />
+
+            <!-- Degradado oscuro lateral e inferior para legibilidad editorial -->
+            <div class="pointer-events-none absolute inset-0"
+                 style="background: linear-gradient(90deg, rgba(4,4,4,0.92) 0%, rgba(4,4,4,0.68) 42%, rgba(4,4,4,0.18) 100%), linear-gradient(0deg, rgba(4,4,4,0.92) 0%, transparent 55%);">
+            </div>
+
+            <!-- Botón discreto para abrir 1.jpeg en Lightbox -->
+            <button type="button" onclick="openEditorialPhotoLightbox()" aria-label="Ampliar fotografía editorial"
+                    class="absolute top-4 right-4 z-20 px-3.5 py-2 rounded-full bg-obsidian-950/80 hover:bg-champagne-400 border border-champagne-400/45 text-champagne-200 hover:text-obsidian-950 text-[10px] font-semibold uppercase tracking-[0.2em] transition-all cursor-pointer">
+              Ampliar Foto ⤢
+            </button>
+
+            <!-- Contenido Editorial sobre el Banner -->
+            <div class="absolute inset-0 z-10 flex flex-col justify-end lg:justify-center p-6 sm:p-10 md:p-14 max-w-2xl">
+              <span class="text-[10px] sm:text-xs font-semibold tracking-[0.3em] uppercase text-champagne-400 mb-2">
+                CURADURÍA MUSICAL &amp; PRODUCCIÓN TÉCNICA
+              </span>
+              <h2 class="font-serifLogo text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-wider uppercase leading-tight">
+                INGENIERÍA, MÚSICA Y PRESENCIA EN VIVO
+              </h2>
+              <p class="mt-3 text-neutral-300 text-xs sm:text-sm md:text-base leading-relaxed hidden sm:block">
+                Cada mezcla, transición y diseño de iluminación se ejecuta con precisión técnica para crear una atmósfera memorable de principio a fin.
+              </p>
+              <div class="mt-5 sm:mt-7 flex flex-wrap items-center gap-3">
+                <a href="#cotizador" class="btn-champagne px-6 py-3 sm:px-7 sm:py-3.5 rounded-full text-[11px] sm:text-xs uppercase tracking-[0.2em]">
+                  Reservar Fecha
+                </a>
+                <button type="button" onclick="openEditorialPhotoLightbox()"
+                        class="sm:hidden px-4 py-3 rounded-full bg-obsidian-950/80 border border-champagne-400/40 text-champagne-200 text-[11px] uppercase tracking-widest cursor-pointer">
+                  Ver Foto
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinta Cinematográfica Inferior -->
+          <div class="filmstrip-bar w-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- SECCIÓN 5: COTIZADOR INTERACTIVO                                    -->
     <!-- =================================================================== -->
     <section id="cotizador" class="py-20 sm:py-28 bg-obsidian-950 border-t border-champagne-400/20">
@@ -805,7 +919,11 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button type="button" data-pkg="WZ ELITE" class="pkg-option p-4 rounded-2xl border border-champagne-400 bg-champagne-400/15 text-left transition-all cursor-pointer">
                   <span class="font-serifLogo font-bold text-sm text-champagne-200 block">WZ ELITE</span>
-                  <span class="text-[11px] text-silver-muted block mt-1">LED 3x2m + 4 Tótems</span>
+                  <span class="text-[11px] text-silver-muted block mt-1">LED 3x2m + 2 Tótems</span>
+                </button>
+                <button type="button" data-pkg="WZ ORGÁNICO" class="pkg-option p-4 rounded-2xl border border-champagne-400/20 bg-obsidian-900 text-left transition-all cursor-pointer">
+                  <span class="font-serifLogo font-bold text-sm text-white block">WZ ORGÁNICO</span>
+                  <span class="text-[11px] text-silver-muted block mt-1">Madera + 2 Tótems LED</span>
                 </button>
                 <button type="button" data-pkg="WZ ORGÁNICO" class="pkg-option p-4 rounded-2xl border border-champagne-400/20 bg-obsidian-900 text-left transition-all cursor-pointer">
                   <span class="font-serifLogo font-bold text-sm text-white block">WZ ORGÁNICO</span>
@@ -1057,14 +1175,14 @@
             </tr>
             <tr>
               <td class="py-3 pr-4 font-semibold text-white">Pantallas LED</td>
-              <td class="py-3 px-4">Central 3x2m + 4 Tótems 0.5x2m</td>
-              <td class="py-3 px-4">3 Tótems de Madera con LED 2m</td>
+              <td class="py-3 px-4">Central 3x2m + 2 Tótems 0.5x2m</td>
+              <td class="py-3 px-4">2 Tótems de Madera con LED 2m</td>
               <td class="py-3 pl-4">Formato &amp; Dimensión Libre</td>
             </tr>
             <tr>
               <td class="py-3 pr-4 font-semibold text-white">Iluminación</td>
-              <td class="py-3 px-4">8 Luces Robóticas + Humo</td>
-              <td class="py-3 px-4">8 Luces Robóticas</td>
+              <td class="py-3 px-4">6 Luces Robóticas + Humo</td>
+              <td class="py-3 px-4">6 Luces Robóticas</td>
               <td class="py-3 pl-4">Arquitectónica / Beam / Wash</td>
             </tr>
             <tr>
@@ -1709,15 +1827,43 @@
       openLightbox((currentLightboxIndex + step + customSetups.length) % customSetups.length);
     }
 
+    // Abre la fotografía editorial 1.jpeg en el Lightbox
+    function openEditorialPhotoLightbox() {
+      document.getElementById("lbSlideTag").textContent = "PRESENCIA EN VIVO · FOTOGRAFÍA OFICIAL";
+      document.getElementById("lbTitle").textContent = "INGENIERÍA, MÚSICA Y PRESENCIA EN VIVO";
+      document.getElementById("lbDescription").textContent = "DJ Wazzon en cabina profesional Pioneer DJ: precisión musical, lectura de pista y dirección técnica integral para eventos sociales y corporativos.";
+      document.getElementById("lbVisualContainer").innerHTML = `
+        <img src="1.jpeg"
+             alt="DJ Wazzon en consola Pioneer DJ"
+             onerror="this.src='https://placehold.co/1280x720/0A0A0A/B59457?text=DJ+WAZZON+EN+VIVO'"
+             class="w-full h-full object-cover"
+             style="object-position: center 22%;" />
+      `;
+      document.getElementById("lbSpecs").innerHTML = [
+        "DJ Profesional",
+        "Consola Pioneer DJ",
+        "20 Años de Trayectoria"
+      ].map(s => `<span class="px-3 py-1 rounded-full bg-champagne-400/10 border border-champagne-400/35 text-xs text-champagne-200 font-medium">${s}</span>`).join("");
+
+      document.getElementById("lbQuoteBtn").onclick = () => {
+        closeLightbox();
+        document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+      };
+
+      lightboxModal.classList.remove("hidden");
+      lightboxModal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
     const packageDetailsData = {
       elite: {
         title: "WZ ELITE",
         subtitle: "Ficha Técnica · Diapositiva 03",
         pkgName: "WZ ELITE",
         highlights: [
-          { label: "Visuales LED", desc: "Pantalla LED Central de 3x2m + 4 Tótems Laterales de 0.5x2m en alta definición." },
+          { label: "Visuales LED", desc: "Pantalla LED Central de 3x2m + 2 Tótems Laterales de 0.5x2m en alta definición." },
           { label: "Audio & Cabina", desc: "DJ Profesional, Booth DJ, equipo de audio profesional calibrado y 5 horas de programación." },
-          { label: "Iluminación & Efectos", desc: "8 luces robóticas controladas por DMX y máquina de humo atmosférico." },
+          { label: "Iluminación & Efectos", desc: "6 luces robóticas controladas por DMX y máquina de humo atmosférico." },
           { label: "Requerimientos Técnicos", desc: "Espacio mínimo sugerido de 6m x 3m y alimentación eléctrica dedicada de 110V/220V." }
         ]
       },
@@ -1726,9 +1872,9 @@
         subtitle: "Ficha Técnica · Diapositiva 04",
         pkgName: "WZ ORGÁNICO",
         highlights: [
-          { label: "Mobiliario en Madera", desc: "Booth DJ de Madera natural + 3 Tótems de Madera con Pantalla LED de 2m + 2 Barras de Servicio." },
+          { label: "Mobiliario en Madera", desc: "Booth DJ de Madera natural + 2 Tótems de Madera con Pantalla LED de 2m + 2 Barras de Servicio." },
           { label: "Audio & Programación", desc: "DJ Profesional, equipo de audio profesional y 5 horas de programación musical." },
-          { label: "Iluminación", desc: "8 luces robóticas integradas con estética cálida y elegante." },
+          { label: "Iluminación", desc: "6 luces robóticas integradas con estética cálida y elegante." },
           { label: "Ideal Para", desc: "Bodas al aire libre, haciendas, jardines y eventos de estética orgánica." }
         ]
       }
