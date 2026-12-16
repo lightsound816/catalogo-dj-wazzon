@@ -425,7 +425,7 @@
     <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-obsidian-950 pt-12 pb-20">
       <!-- Fondo Editorial Cinematográfico: 3.jpeg (Retrato dramático en traje negro) -->
       <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div class="absolute inset-y-0 right-0 w-full lg:w-[62%] h-full">
+        <div class="absolute inset-y-0 right-0 w-full lg:w-[50%] h-full">
           <img src="imagenes_wazzon\3.jpeg"
                alt="DJ Wazzon - Retrato Editorial"
                onerror="this.style.display='none'"
@@ -433,7 +433,7 @@
                style="object-position: center 18%;" />
           <!-- Máscara degradada oscura para fundir la fotografía con #040404 sin perder legibilidad -->
           <div class="absolute inset-0"
-               style="background: linear-gradient(90deg, #040404 0%, rgba(4,4,4,0.88) 26%, rgba(4,4,4,0.38) 65%, rgba(4,4,4,0.68) 100%);">
+               style="background: linear-gradient(90deg, #040404 0%, rgba(4, 4, 4, 0.74) 26%, rgba(4, 4, 4, 0.192) 65%, rgba(4, 4, 4, 0.526) 100%);">
           </div>
           <div class="absolute inset-0"
                style="background: radial-gradient(circle at 68% 35%, transparent 18%, rgba(4,4,4,0.85) 82%), linear-gradient(180deg, rgba(4,4,4,0.75) 0%, transparent 25%, transparent 72%, #040404 100%);">
@@ -1854,8 +1854,8 @@
         subtitle: "Ficha Técnica · Diapositiva 03",
         pkgName: "WZ ELITE",
         highlights: [
-          { label: "Visuales LED", desc: "Pantalla LED Central de 3x2m + 2 Tótems Laterales de 0.5x2m en alta definición." },
-          { label: "Audio & Cabina", desc: "DJ Profesional, Booth DJ, equipo de audio profesional calibrado y 5 horas de programación." },
+          { label: "Pantallas", desc: "Pantalla LED Central de 3x2m + 2 Pendones Laterales de 0.5x2m de cada lado + Cabina LED 3x1m." },
+          { label: "Audio", desc: "DJ Profesional, equipo de audio profesional calibrado y 5 horas de programación." },
           { label: "Iluminación & Efectos", desc: "6 luces robóticas controladas por DMX y máquina de humo atmosférico." },
           { label: "Requerimientos Técnicos", desc: "Espacio mínimo sugerido de 6m x 3m y alimentación eléctrica dedicada de 110V/220V." }
         ]
@@ -2010,7 +2010,7 @@
       message += `• *Fecha:* ${formattedDate}\n`;
       message += `• *Ciudad:* ${city}\n`;
       if (selectedExtras.length > 0) {
-        message += `• *Extras:* ${selectedExtras.join(", ")}\n`;
+        message += `• *Adicionales:* ${selectedExtras.join(", ")}\n`;
       }
       message += `\nQuedo atento a su disponibilidad y cotización.`;
 
