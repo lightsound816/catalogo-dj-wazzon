@@ -235,7 +235,7 @@
 
   <!-- ARCHIVO DE AUDIO OFICIAL (Reemplaza "audio/tu-cancion.mp3" por la ruta de tu archivo .mp3) -->
   <!-- Si solo quieres que suene una vez sin repetirse, borra la palabra "loop" -->
-  <audio id="bgMusic" src="audio.mp3" preload="auto" loop></audio>
+  <audio id="bgMusic" src="audio/tu-cancion.mp3" preload="auto" loop></audio>
 
   <section id="cinematicIntro"
            aria-label="Introducción interactiva DJ Wazzon"
@@ -389,6 +389,20 @@
           intro.style.display = 'none';
         }, 1300);
       }
+
+      // Función global para volver a mostrar el intro desde el botón "Ver Intro"
+      window.replayCinematicIntro = () => {
+        isEntered = false;
+        intro.classList.remove('is-playing', 'is-exiting');
+        intro.style.display = 'flex';
+        if (playLabel) playLabel.textContent = 'ENTRAR AL CATÁLOGO';
+        document.body.style.overflow = 'hidden';
+
+        if (bgMusic) {
+          bgMusic.pause();
+          bgMusic.currentTime = 0;
+        }
+      };
 
       // Eventos de 1 solo toque/clic
       vinylTrigger.addEventListener('click', () => enterCatalog(false));
@@ -1799,7 +1813,7 @@
     });
 
     // =========================================================================
-    // 6. MENÚ MÓVIL & ANIMACIONES SCROLL-REVEAL (IntersectionObserver)
+    // 6. MENÚ MÓVIL, BOTONES "VER INTRO" & ANIMACIONES SCROLL-REVEAL
     // =========================================================================
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
@@ -1807,6 +1821,26 @@
     document.querySelectorAll(".mobile-link").forEach(link => {
       link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
     });
+
+    const replayIntroBtn = document.getElementById("replayIntroBtn");
+    const mobileReplayIntroBtn = document.getElementById("mobileReplayIntroBtn");
+
+    if (replayIntroBtn) {
+      replayIntroBtn.addEventListener("click", () => {
+        if (typeof window.replayCinematicIntro === "function") {
+          window.replayCinematicIntro();
+        }
+      });
+    }
+
+    if (mobileReplayIntroBtn) {
+      mobileReplayIntroBtn.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        if (typeof window.replayCinematicIntro === "function") {
+          window.replayCinematicIntro();
+        }
+      });
+    }
 
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
