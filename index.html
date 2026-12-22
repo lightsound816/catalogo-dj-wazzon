@@ -62,10 +62,8 @@
       }
     }
   </script>
-  
 
   <style>
-    
     /* ===================================================================== */
     /* IDENTIDAD VISUAL OFICIAL DJ WAZZON (#040404 + #B59457 + #FFFFFF)      */
     /* ===================================================================== */
@@ -141,291 +139,281 @@
       animation: drawLine 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
+    /* Fondo y transición de salida suave */
+    #cinematicIntro {
+      background: radial-gradient(circle at 50% 42%, rgb(181, 148, 87) 0%, #050505 68%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  /* Fondo y transición de salida suave */
-  #cinematicIntro {
-    background: radial-gradient(circle at 50% 42%, rgb(181, 148, 87) 0%, #050505 68%);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    #cinematicIntro.is-exiting {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
 
-  #cinematicIntro.is-exiting {
-    opacity: 0;
-    transform: scale(1.04);
-    pointer-events: none;
-  }
+    /* Disco de vinilo con surcos realistas */
+    .wz-vinyl-disc {
+      background:
+        radial-gradient(circle at center, transparent 30%, rgba(223, 195, 137, 0.08) 31%, transparent 32%),
+        repeating-radial-gradient(
+          circle at center,
+          #0b0b0c 0px,
+          #0b0b0c 2px,
+          #141416 3px,
+          #09090a 4px
+        );
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(181, 148, 87, 0.28),
+        inset 0 0 28px rgba(0, 0, 0, 0.9);
+      animation: wzSpin 14s linear infinite;
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+    }
 
-  /* Disco de vinilo con surcos realistas */
-  .wz-vinyl-disc {
-    background:
-      radial-gradient(circle at center, transparent 30%, rgba(223, 195, 137, 0.08) 31%, transparent 32%),
-      repeating-radial-gradient(
-        circle at center,
-        #0b0b0c 0px,
-        #0b0b0c 2px,
-        #141416 3px,
-        #09090a 4px
+    /* Brillo diagonal sobre el vinilo */
+    .wz-vinyl-sheen {
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(223, 195, 137, 0.14) 28deg,
+        transparent 65deg,
+        transparent 180deg,
+        rgba(223, 195, 137, 0.1) 210deg,
+        transparent 245deg
       );
-    box-shadow:
-      0 20px 55px rgba(0, 0, 0, 0.85),
-      0 0 0 1px rgba(181, 148, 87, 0.28),
-      inset 0 0 28px rgba(0, 0, 0, 0.9);
-    animation: wzSpin 14s linear infinite;
-    transition: box-shadow 0.4s ease, transform 0.4s ease;
-  }
+    }
 
-  /* Brillo diagonal sobre el vinilo */
-  .wz-vinyl-sheen {
-    background: conic-gradient(
-      from 35deg,
-      transparent 0deg,
-      rgba(223, 195, 137, 0.14) 28deg,
-      transparent 65deg,
-      transparent 180deg,
-      rgba(223, 195, 137, 0.1) 210deg,
-      transparent 245deg
-    );
-  }
+    /* Acelera e ilumina el disco al presionar Play */
+    #cinematicIntro.is-playing .wz-vinyl-disc {
+      animation-duration: 2.2s;
+      box-shadow:
+        0 20px 65px rgba(0, 0, 0, 0.9),
+        0 0 0 1.5px rgba(223, 195, 137, 0.75),
+        0 0 42px rgba(181, 148, 87, 0.32);
+    }
 
-  /* Acelera e ilumina el disco al presionar Play */
-  #cinematicIntro.is-playing .wz-vinyl-disc {
-    animation-duration: 2.2s;
-    box-shadow:
-      0 20px 65px rgba(0, 0, 0, 0.9),
-      0 0 0 1.5px rgba(223, 195, 137, 0.75),
-      0 0 42px rgba(181, 148, 87, 0.32);
-  }
+    @keyframes wzSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
 
-  @keyframes wzSpin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
+    /* Brazo / Aguja del tornamesa */
+    .wz-tonearm {
+      transform-origin: 26px 26px;
+      transform: rotate(-28deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-  /* Brazo / Aguja del tornamesa */
-  .wz-tonearm {
-    transform-origin: 26px 26px;
-    transform: rotate(-28deg);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
+    #cinematicIntro.is-playing .wz-tonearm {
+      transform: rotate(2deg);
+    }
 
-  #cinematicIntro.is-playing .wz-tonearm {
-    transform: rotate(2deg);
-  }
+    /* Pulso sutil en el botón principal para indicar acción inmediata */
+    @keyframes wzPulseRing {
+      0%   { box-shadow: 0 0 0 0 rgba(181, 148, 87, 0.45); }
+      70%  { box-shadow: 0 0 0 14px rgba(181, 148, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(181, 148, 87, 0); }
+    }
 
-  /* Pulso sutil en el botón principal para indicar acción inmediata */
-  @keyframes wzPulseRing {
-    0%   { box-shadow: 0 0 0 0 rgba(181, 148, 87, 0.45); }
-    70%  { box-shadow: 0 0 0 14px rgba(181, 148, 87, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(181, 148, 87, 0); }
-  }
+    .wz-cta-btn {
+      background: linear-gradient(135deg, #DFC389 0%, #B59457 55%, #8E6F38 100%);
+      animation: wzPulseRing 2.4s infinite;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
 
-  .wz-cta-btn {
-    background: linear-gradient(135deg, #DFC389 0%, #B59457 55%, #8E6F38 100%);
-    animation: wzPulseRing 2.4s infinite;
-    transition: transform 0.2s ease, filter 0.2s ease;
-  }
+    .wz-cta-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
 
-  .wz-cta-btn:hover {
-    filter: brightness(1.08);
-    transform: translateY(-1px);
-  }
+    .wz-cta-btn:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
 
-  .wz-cta-btn:active {
-    transform: scale(0.97);
-  }
-</style>
+  <!-- ARCHIVO DE AUDIO OFICIAL (Reemplaza "audio/tu-cancion.mp3" por la ruta de tu archivo .mp3) -->
+  <!-- Si solo quieres que suene una vez sin repetirse, borra la palabra "loop" -->
+  <audio id="bgMusic" src="audio.mp3" preload="auto" loop></audio>
 
-<section id="cinematicIntro"
-         aria-label="Introducción interactiva DJ Wazzon"
-         class="fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden select-none">
+  <section id="cinematicIntro"
+           aria-label="Introducción interactiva DJ Wazzon"
+           class="fixed inset-0 z-[9999] flex flex-col justify-between overflow-hidden select-none">
 
-  <!-- Barra Superior -->
-  <header class="relative z-20 flex items-center justify-between gap-4 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-5 sm:pt-8 text-[10px] sm:text-xs tracking-[0.22em] uppercase">
-    <div class="space-y-0.5">
-      <span class="block text-champagne-400 font-semibold">CATÁLOGO OFICIAL · 2026</span>
-      <span class="block text-neutral-500 text-[9px] sm:text-[10px]">SONORA · MÉXICO</span>
-    </div>
-
-    <button id="introAudioMuteBtn" type="button" aria-label="Activar o silenciar sonido"
-            class="px-3.5 py-1.5 rounded-full bg-obsidian-900/90 border border-champagne-400/30 text-champagne-200 hover:border-champagne-400 text-[10px] tracking-[0.2em] uppercase transition-colors cursor-pointer">
-      <span id="introAudioState">SONIDO: ON</span>
-    </button>
-  </header>
-
-  <!-- Núcleo Central: Tornamesa + Identidad + Botón de 1 Toque -->
-  <main class="relative z-20 flex flex-col items-center justify-center my-auto text-center px-5 py-4">
-
-    <!-- Vinilo Interactivo (clic o toque directo) -->
-    <div id="vinylTrigger"
-         role="button"
-         tabindex="0"
-         aria-label="Toca el vinilo para entrar al catálogo de DJ Wazzon"
-         class="relative flex items-center justify-center w-[235px] h-[235px] sm:w-[275px] sm:h-[275px] mb-6 sm:mb-7 cursor-pointer group focus:outline-none">
-
-      <!-- Disco Giratorio -->
-      <div class="wz-vinyl-disc relative w-full h-full rounded-full flex items-center justify-center group-hover:scale-[1.02]">
-        <!-- Brillo del vinilo -->
-        <div class="wz-vinyl-sheen pointer-events-none absolute inset-0 rounded-full"></div>
-
-        <!-- Etiqueta Central Dorada con Monograma W -->
-        <div class="relative z-10 w-[104px] h-[104px] sm:w-[122px] sm:h-[122px] rounded-full bg-[#090909] border border-champagne-400/60 flex flex-col items-center justify-center shadow-inner">
-          <svg class="w-[74px] sm:w-[88px] h-auto" viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <text x="320" y="152" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="700" font-size="168" fill="#B59457" letter-spacing="-4">W</text>
-            <circle cx="52" cy="108" r="10" fill="#B59457"/>
-            <path d="M52 108 H192 L206 72 L222 128 L236 92 L248 114 L256 108 H384 L396 86 L410 132 L428 60 L446 146 L464 82 L478 116 L490 108 H588"
-                  stroke="#DFC389" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <!-- Eje central del tornamesa -->
-          <span class="w-2.5 h-2.5 rounded-full bg-champagne-400 border border-[#050505] mt-1"></span>
-        </div>
+    <!-- Barra Superior -->
+    <header class="relative z-20 flex items-center justify-between gap-4 w-full max-w-6xl mx-auto px-5 sm:px-8 pt-5 sm:pt-8 text-[10px] sm:text-xs tracking-[0.22em] uppercase">
+      <div class="space-y-0.5">
+        <span class="block text-champagne-400 font-semibold">CATÁLOGO OFICIAL · 2026</span>
+        <span class="block text-neutral-500 text-[9px] sm:text-[10px]">SONORA · MÉXICO</span>
       </div>
 
-      <!-- Aguja / Brazo del Tornamesa (SVG minimalista) -->
-      <svg class="wz-tonearm pointer-events-none absolute -top-2 -right-5 sm:-right-7 w-[92px] h-[170px] drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)]"
-           viewBox="0 0 92 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Base circular del brazo -->
-        <circle cx="26" cy="26" r="16" fill="#121214" stroke="#B59457" stroke-width="1.5"/>
-        <circle cx="26" cy="26" r="6" fill="#DFC389"/>
-        <!-- Brazo metálico -->
-        <path d="M26 26 L58 116 L46 142" stroke="#DFC389" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Cabezal / Cápsula -->
-        <rect x="36" y="135" width="14" height="22" rx="3" transform="rotate(24 36 135)" fill="#B59457"/>
-      </svg>
-    </div>
+      <button id="introAudioMuteBtn" type="button" aria-label="Activar o silenciar sonido"
+              class="px-3.5 py-1.5 rounded-full bg-obsidian-900/90 border border-champagne-400/30 text-champagne-200 hover:border-champagne-400 text-[10px] tracking-[0.2em] uppercase transition-colors cursor-pointer">
+        <span id="introAudioState">SONIDO: ON</span>
+      </button>
+    </header>
 
-    <!-- Título e Información Clara -->
-    <div class="space-y-1.5 mb-6 sm:mb-7">
-      <p class="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-champagne-400/90 font-medium">
-        
+    <!-- Núcleo Central: Tornamesa + Identidad + Botón de 1 Toque -->
+    <main class="relative z-20 flex flex-col items-center justify-center my-auto text-center px-5 py-4">
+
+      <!-- Vinilo Interactivo (clic o toque directo) -->
+      <div id="vinylTrigger"
+           role="button"
+           tabindex="0"
+           aria-label="Toca el vinilo para entrar al catálogo de DJ Wazzon"
+           class="relative flex items-center justify-center w-[235px] h-[235px] sm:w-[275px] sm:h-[275px] mb-6 sm:mb-7 cursor-pointer group focus:outline-none">
+
+        <!-- Disco Giratorio -->
+        <div class="wz-vinyl-disc relative w-full h-full rounded-full flex items-center justify-center group-hover:scale-[1.02]">
+          <!-- Brillo del vinilo -->
+          <div class="wz-vinyl-sheen pointer-events-none absolute inset-0 rounded-full"></div>
+
+          <!-- Etiqueta Central Dorada con Monograma W -->
+          <div class="relative z-10 w-[104px] h-[104px] sm:w-[122px] sm:h-[122px] rounded-full bg-[#090909] border border-champagne-400/60 flex flex-col items-center justify-center shadow-inner">
+            <svg class="w-[74px] sm:w-[88px] h-auto" viewBox="0 0 640 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="320" y="152" text-anchor="middle" font-family="'Cinzel', Georgia, serif" font-weight="700" font-size="168" fill="#B59457" letter-spacing="-4">W</text>
+              <circle cx="52" cy="108" r="10" fill="#B59457"/>
+              <path d="M52 108 H192 L206 72 L222 128 L236 92 L248 114 L256 108 H384 L396 86 L410 132 L428 60 L446 146 L464 82 L478 116 L490 108 H588"
+                    stroke="#DFC389" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <!-- Eje central del tornamesa -->
+            <span class="w-2.5 h-2.5 rounded-full bg-champagne-400 border border-[#050505] mt-1"></span>
+          </div>
+        </div>
+
+        <!-- Aguja / Brazo del Tornamesa (SVG minimalista) -->
+        <svg class="wz-tonearm pointer-events-none absolute -top-2 -right-5 sm:-right-7 w-[92px] h-[170px] drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)]"
+             viewBox="0 0 92 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Base circular del brazo -->
+          <circle cx="26" cy="26" r="16" fill="#121214" stroke="#B59457" stroke-width="1.5"/>
+          <circle cx="26" cy="26" r="6" fill="#DFC389"/>
+          <!-- Brazo metálico -->
+          <path d="M26 26 L58 116 L46 142" stroke="#DFC389" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Cabezal / Cápsula -->
+          <rect x="36" y="135" width="14" height="22" rx="3" transform="rotate(24 36 135)" fill="#B59457"/>
+        </svg>
+      </div>
+
+      <!-- Título e Información Clara -->
+      <div class="space-y-1.5 mb-6 sm:mb-7">
+        <p class="text-[10px] sm:text-xs tracking-[0.3em] uppercase text-champagne-400/90 font-medium">
+          
+        </p>
+        <h1 class="font-serifLogo text-white tracking-[0.28em] uppercase font-medium"
+            style="font-size: clamp(1.5rem, 3.6vw, 2.2rem);">
+          DJ WAZZON
+        </h1>
+        <p class="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400">
+          Música · Ambiente · Experiencias
+        </p>
+      </div>
+
+      <!-- Botón Principal de 1 Solo Toque (Cero dudas para el usuario) -->
+      <button id="introPlayBtn" type="button"
+              class="wz-cta-btn inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full text-[#080808] font-semibold text-xs sm:text-[13px] tracking-[0.22em] uppercase cursor-pointer">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 2.5v11l10-5.5-10-5.5z"/>
+        </svg>
+        <span id="introPlayLabel">ENTRAR AL CATÁLOGO</span>
+      </button>
+
+      <p class="mt-3 text-[10px] tracking-[0.4em] uppercase text-neutral-500">
+        Toca el disco o presiona el botón para iniciar
       </p>
-      <h1 class="font-serifLogo text-white tracking-[0.28em] uppercase font-medium"
-          style="font-size: clamp(1.5rem, 3.6vw, 2.2rem);">
-        DJ WAZZON
-      </h1>
-      <p class="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-neutral-400">
-        Música · Ambiente · Experiencias
-      </p>
-    </div>
+    </main>
 
-    <!-- Botón Principal de 1 Solo Toque (Cero dudas para el usuario) -->
-    <button id="introPlayBtn" type="button"
-            class="wz-cta-btn inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full text-[#080808] font-semibold text-xs sm:text-[13px] tracking-[0.22em] uppercase cursor-pointer">
-      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M3 2.5v11l10-5.5-10-5.5z"/>
-      </svg>
-      <span id="introPlayLabel">ENTRAR AL CATÁLOGO</span>
-    </button>
+    <!-- Pie de Página -->
+    <footer class="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-3 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-5 sm:pb-8 pt-3 border-t border-champagne-400/15">
+      <span class="font-scriptLogo text-champagne-400 text-xl sm:text-2xl tracking-wide">
+        Hacemos de tu evento algo inolvidable
+      </span>
 
-    <p class="mt-3 text-[10px] tracking-[0.4em] uppercase text-neutral-500">
-      Toca el disco o presiona el botón para iniciar
-    </p>
-  </main>
+      <button id="introSkipBtn" type="button"
+              class="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-neutral-400 hover:text-champagne-200 transition-colors cursor-pointer">
+        OMITIR INTRO →
+      </button>
+    </footer>
+  </section>
 
-  <!-- Pie de Página -->
-  <footer class="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-3 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-5 sm:pb-8 pt-3 border-t border-champagne-400/15">
-    <span class="font-scriptLogo text-champagne-400 text-xl sm:text-2xl tracking-wide">
-      Hacemos de tu evento algo inolvidable
-    </span>
+  <script>
+    (() => {
+      const intro = document.getElementById('cinematicIntro');
+      if (!intro) return;
 
-    <button id="introSkipBtn" type="button"
-            class="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-neutral-400 hover:text-champagne-200 transition-colors cursor-pointer">
-      OMITIR INTRO →
-    </button>
-  </footer>
-</section>
+      const vinylTrigger = document.getElementById('vinylTrigger');
+      const playBtn = document.getElementById('introPlayBtn');
+      const playLabel = document.getElementById('introPlayLabel');
+      const skipBtn = document.getElementById('introSkipBtn');
+      const muteBtn = document.getElementById('introAudioMuteBtn');
+      const audioState = document.getElementById('introAudioState');
+      const bgMusic = document.getElementById('bgMusic');
 
-<script>
-  (() => {
-    const intro = document.getElementById('cinematicIntro');
-    if (!intro) return;
+      let isEntered = false;
+      let soundEnabled = true;
 
-    const vinylTrigger = document.getElementById('vinylTrigger');
-    const playBtn = document.getElementById('introPlayBtn');
-    const playLabel = document.getElementById('introPlayLabel');
-    const skipBtn = document.getElementById('introSkipBtn');
-    const muteBtn = document.getElementById('introAudioMuteBtn');
-    const audioState = document.getElementById('introAudioState');
+      // Bloquea el scroll del catálogo mientras el intro está activo
+      document.body.style.overflow = 'hidden';
 
-    let isEntered = false;
-    let soundEnabled = true;
-
-    // Bloquea el scroll del catálogo mientras el intro está activo
-    document.body.style.overflow = 'hidden';
-
-    // Acorde cálido de entrada con Web Audio API (sin archivos externos)
-    function playVinylStartSound() {
-      if (!soundEnabled) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        // Golpe sutil de aguja + acorde elegante
-        [110, 220, 277.18, 329.63].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = i === 0 ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(freq, now + i * 0.035);
-
-          gain.gain.setValueAtTime(0.001, now + i * 0.035);
-          gain.gain.linearRampToValueAtTime(i === 0 ? 0.06 : 0.035, now + i * 0.035 + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.035);
-          osc.stop(now + 1);
-        });
-      } catch (_) {}
-    }
-
-    function enterCatalog(instant = false) {
-      if (isEntered) return;
-      isEntered = true;
-
-      if (instant) {
-        intro.classList.add('is-exiting');
-        document.body.style.overflow = '';
-        setTimeout(() => { intro.style.display = 'none'; }, 650);
-        return;
+      // Reproduce tu archivo MP3 al tocar el vinilo o el botón
+      function playVinylStartSound() {
+        if (!soundEnabled || !bgMusic) return;
+        bgMusic.muted = false;
+        bgMusic.volume = 0.6; // Volumen inicial (de 0.0 a 1.0)
+        bgMusic.play().catch(() => {});
       }
 
-      // 1. Baja la aguja, acelera el vinilo y suena el acorde
-      intro.classList.add('is-playing');
-      if (playLabel) playLabel.textContent = 'INICIANDO...';
-      playVinylStartSound();
+      function enterCatalog(instant = false) {
+        if (isEntered) return;
+        isEntered = true;
 
-      // 2. Transición fluida al catálogo
-      setTimeout(() => {
-        intro.classList.add('is-exiting');
-        document.body.style.overflow = '';
-      }, 650);
+        if (instant) {
+          intro.classList.add('is-exiting');
+          document.body.style.overflow = '';
+          setTimeout(() => { intro.style.display = 'none'; }, 650);
+          return;
+        }
 
-      setTimeout(() => {
-        intro.style.display = 'none';
-      }, 1300);
-    }
+        // 1. Baja la aguja, acelera el vinilo y reproduce tu audio
+        intro.classList.add('is-playing');
+        if (playLabel) playLabel.textContent = 'INICIANDO...';
+        playVinylStartSound();
 
-    // Eventos de 1 solo toque/clic
-    vinylTrigger.addEventListener('click', () => enterCatalog(false));
-    playBtn.addEventListener('click', () => enterCatalog(false));
-    skipBtn.addEventListener('click', () => enterCatalog(true));
+        // 2. Transición fluida al catálogo
+        setTimeout(() => {
+          intro.classList.add('is-exiting');
+          document.body.style.overflow = '';
+        }, 650);
 
-    // Accesibilidad con teclado (Enter o Espacio)
-    vinylTrigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        enterCatalog(false);
+        setTimeout(() => {
+          intro.style.display = 'none';
+        }, 1300);
       }
-    });
 
-    // Control de sonido
-    muteBtn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      audioState.textContent = soundEnabled ? 'SONIDO: ON' : 'SONIDO: OFF';
-    });
-  })();
-</script>
+      // Eventos de 1 solo toque/clic
+      vinylTrigger.addEventListener('click', () => enterCatalog(false));
+      playBtn.addEventListener('click', () => enterCatalog(false));
+      skipBtn.addEventListener('click', () => enterCatalog(true));
+
+      // Accesibilidad con teclado (Enter o Espacio)
+      vinylTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          enterCatalog(false);
+        }
+      });
+
+      // Control de sonido en el intro
+      muteBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        audioState.textContent = soundEnabled ? 'SONIDO: ON' : 'SONIDO: OFF';
+        if (bgMusic) {
+          bgMusic.muted = !soundEnabled;
+        }
+      });
+    })();
+  </script>
+
   <!-- ===================================================================== -->
   <!-- 1. BARRA DE NAVEGACIÓN FIJA (CON MONOGRAMA W + ONDA SONORA OFICIAL)   -->
   <!-- ===================================================================== -->
@@ -468,7 +456,7 @@
             <span>Ver Intro</span>
           </button>
 
-          <button id="ambientToggleBtn" type="button" title="Activar o desactivar visualizador de ambiente"
+          <button id="ambientToggleBtn" type="button" title="Activar o desactivar visualizador y música de ambiente"
                   class="flex items-center gap-2 px-3 py-2 rounded-full bg-obsidian-900 border border-champagne-400/30 text-champagne-200 hover:border-champagne-400 text-xs font-medium transition-all cursor-pointer">
             <span class="flex items-end gap-[2px] h-3.5 w-4" id="eqBarsIcon">
               <span class="w-[2px] bg-champagne-400 h-2 transition-all duration-150"></span>
@@ -514,7 +502,7 @@
       <!-- Fondo Editorial Cinematográfico: 3.jpeg (Retrato dramático en traje negro) -->
       <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div class="absolute inset-y-0 right-0 w-full lg:w-[50%] h-full">
-          <img src="imagenes_wazzon\3.jpeg"
+          <img src="imagenes_wazzon/3.jpeg"
                alt="DJ Wazzon - Retrato Editorial"
                onerror="this.style.display='none'"
                class="w-full h-full object-cover opacity-55 sm:opacity-65 lg:opacity-75 transition-transform duration-1000"
@@ -625,7 +613,7 @@
 
                 <!-- Contenedor Fotográfico 3/4 -->
                 <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-obsidian-950 border border-champagne-400/30 shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
-                  <img src="imagenes_wazzon\2.jpeg"
+                  <img src="imagenes_wazzon/2.jpeg"
                        alt="DJ Wazzon con consola Pioneer DJ XDJ-RX3"
                        onerror="this.src='https://placehold.co/600x800/0A0A0A/B59457?text=DJ+WAZZON'"
                        class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -732,7 +720,6 @@
               <div class="filmstrip-bar w-full"></div>
 
               <!-- Visualizador del Montaje WZ ELITE -->
-              <!-- NOTA: Puedes reemplazar este <svg> por tu fotografía real: <img src="assets/wz-elite.jpg" alt="Montaje WZ ELITE" class="w-full h-full object-cover" /> -->
               <div class="relative aspect-[16/9] w-full bg-obsidian-950 overflow-hidden">
                 <img src="paquetes/wz_elite.jpg" alt="Montaje WZ ELITE" class="w-full h-full object-cover" />
                 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/85 border border-champagne-400/35 text-[10px] tracking-widest uppercase text-champagne-200">
@@ -746,8 +733,8 @@
               <!-- Especificaciones Exactas WZ ELITE -->
               <div class="p-6 sm:p-8">
                 <h3 class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic tracking-wider mt-1">
-                    $1500
-                  </h3>
+                  $1500
+                </h3>
                 <ul class="space-y-3 text-sm text-neutral-200">
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold"></span><span></span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>DJ</span></li>
@@ -797,7 +784,6 @@
               <div class="filmstrip-bar w-full"></div>
 
               <!-- Visualizador del Montaje WZ ORGÁNICO -->
-              <!-- NOTA: Puedes reemplazar este <svg> por tu fotografía real: <img src="assets/wz-organico.jpg" alt="Montaje WZ ORGÁNICO" class="w-full h-full object-cover" /> -->
               <div class="relative aspect-[16/9] w-full bg-obsidian-950 overflow-hidden">
                 <img src="paquetes/wz_organico.jpg" alt="Montaje WZ ORGÁNICO" class="w-full h-full object-cover" />
                 <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-obsidian-950/85 border border-champagne-400/35 text-[10px] tracking-widest uppercase text-champagne-200">
@@ -811,8 +797,8 @@
               <!-- Especificaciones Exactas WZ ORGÁNICO -->
               <div class="p-6 sm:p-8">
                 <h3 class="font-serifLogo text-2xl sm:text-3xl font-bold text-champagne-metallic tracking-wider mt-1">
-                    $1000
-                  </h3>
+                  $1000
+                </h3>
                 <ul class="space-y-3 text-sm text-neutral-200">
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold"></span><span></span></li>
                   <li class="flex items-start gap-3"><span class="text-champagne-400 font-bold">✦</span><span>DJ</span></li>
@@ -910,7 +896,7 @@
 
           <!-- Contenedor Panorámico Adaptable (16:9 en móvil/tablet, max-height 520px en escritorio) -->
           <div class="relative aspect-[16/9] lg:aspect-auto lg:h-[500px] max-h-[520px] w-full bg-obsidian-950 overflow-hidden group">
-            <img src="imagenes_wazzon\1.jpeg"
+            <img src="imagenes_wazzon/1.jpeg"
                  alt="DJ Wazzon mezclando en consola Pioneer DJ"
                  onerror="this.src='https://placehold.co/1280x720/0A0A0A/B59457?text=DJ+WAZZON+EN+VIVO'"
                  class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
@@ -1332,7 +1318,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT PURO: INTRO, ONDAS, GALERÍA, MODALES Y COTIZADOR           -->
+  <!-- JAVASCRIPT PURO: INTRO, ONDAS, AUDIO, GALERÍA, MODALES Y COTIZADOR    -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
@@ -1341,7 +1327,7 @@
     const WHATSAPP_NUMBER = "526622885556";
 
     // =========================================================================
-    // 2. VISUALIZADOR INTERACTIVO DE AMBIENTE EN EL HERO
+    // 2. VISUALIZADOR INTERACTIVO DE AMBIENTE Y CONTROL DE AUDIO EN EL HERO
     // =========================================================================
     const canvas = document.getElementById("ambientWaveCanvas");
     const ctx = canvas.getContext("2d");
@@ -1412,6 +1398,17 @@
       ambientEnabled = !ambientEnabled;
       ambientLabel.textContent = ambientEnabled ? "Ambiente: ON" : "Ambiente: OFF";
       ambientToggleBtn.classList.toggle("opacity-60", !ambientEnabled);
+
+      // Controla la música de fondo
+      const bgMusic = document.getElementById("bgMusic");
+      if (bgMusic) {
+        if (ambientEnabled) {
+          bgMusic.muted = false;
+          bgMusic.play().catch(() => {});
+        } else {
+          bgMusic.pause();
+        }
+      }
     });
 
     // =========================================================================
@@ -1427,7 +1424,6 @@
         description: "Casita de madera fabricada desde cero.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide5.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/casita.gif" class="w-full h-full object-cover" />`
       },
       {
@@ -1439,7 +1435,6 @@
         description: "Diseño de escenario con pantallas LED.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide6.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/d1.gif" class="w-full h-full object-cover" />`
       },
       {
@@ -1451,7 +1446,6 @@
         description: "Diseño de escenario con pantallas LED.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide7.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/d2.gif" class="w-full h-full object-cover" />`
       },
       {
@@ -1463,7 +1457,6 @@
         description: "Diseño de escenario con pantallas LED.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide8.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/d3.gif" class="w-full h-full object-cover" />`
       },
       {
@@ -1475,7 +1468,6 @@
         description: "Diseño de escenario con pantallas LED.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide9.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/d4.gif" class="w-full h-full object-cover" />`
       },
       {
@@ -1487,7 +1479,6 @@
         description: "Diseño de escenario con pantallas LED.",
         specs: ["", "", ""],
         svgVisual: `
-          <!-- Reemplaza por <img src="assets/slide10.jpg" class="w-full h-full object-cover" /> -->
           <img src="personalizados/d5.gif" class="w-full h-full object-cover" />`
       }
     ];
@@ -1600,7 +1591,7 @@
       document.getElementById("lbTitle").textContent = "INGENIERÍA, MÚSICA Y PRESENCIA EN VIVO";
       document.getElementById("lbDescription").textContent = "DJ Wazzon en cabina profesional Pioneer DJ: precisión musical, lectura de pista y dirección técnica integral para eventos sociales y corporativos.";
       document.getElementById("lbVisualContainer").innerHTML = `
-       <img src="imagenes_wazzon/1.jpeg" class="w-full h-full object-cover" />
+        <img src="imagenes_wazzon/1.jpeg" class="w-full h-full object-cover" />
       `;
       document.getElementById("lbSpecs").innerHTML = [
         "DJ Profesional",
